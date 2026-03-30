@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro | Sua Plataforma</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="home.css"> 
+</head>
+<body>
+
+    <div class="main-wrapper">
+        
+        <section class="left-side">
+            <div class="visual-content">
+                <div class="brand-header">
+                    <div class="dot"></div>
+                    <span>NOME DA MARCA</span>
+                </div>
+
+                <div class="svg-container">
+                    <img src="./../sgv/retail-markdown-animate.svg" alt="Ilustração de Cadastro" class="main-illustration">
+                </div>
+
+                <div class="text-group">
+                    <h1>Comece sua jornada conosco.</h1>
+                    <p>Crie sua conta em poucos segundos e tenha acesso a uma experiência completa e personalizada.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="right-side">
+            <div class="login-box">
+                
+                <div class="mobile-header">
+                    <div class="dot"></div>
+                    <span>NOME DA MARCA</span>
+                </div>
+
+                <h2>Criar conta</h2>
+                <p class="subtitle">Preencha os dados abaixo para se cadastrar.</p>
+
+                <form action="#">
+                    <div class="input-group">
+                        <label for="name">Nome completo</label>
+                        <input type="text" id="name" placeholder="Ex: João Silva" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" placeholder="nome@exemplo.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">Senha</label>
+                        <input type="password" id="password" placeholder="Crie uma senha forte" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Criar minha conta</button>
+
+                    <button type="button" class="btn-secondary">
+                        <img src="https://authjs.dev/img/providers/google.svg" alt="Google" class="provider-icon">
+                        Cadastrar com Google
+                    </button>
+                </form>
+
+                <div class="login-footer">
+                    Já possui uma conta? <a href="./../index.html">Faça login</a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>

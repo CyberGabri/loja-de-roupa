@@ -1,0 +1,363 @@
+/* --- Variáveis Globais --- */
+:root {
+    --primary-bg: #DCEEF2; /* Sua cor base */
+    --login-bg: #ffffff;
+    --text-main: #1A1A1A;
+    --text-sub: #666666;
+    --accent: #2D3436; /* Preto suave para botões */
+    --border-color: #E6E6E6;
+    --focus-shadow: rgba(220, 238, 242, 0.5); /* Sombra baseada na sua cor */
+    
+    --transition-fast: 0.2s ease;
+    --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Reset e Básico --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: var(--primary-bg);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- Container Principal (Split) --- */
+.main-wrapper {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    background: var(--login-bg);
+}
+
+/* =========================================
+   LADO ESQUERDO (Visual - Modernizado) 
+   ========================================= */
+.left-side {
+    flex: 1.2; /* Ligeiramente maior que o login */
+    background-color: var(--primary-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decoração neo-brutalista sutil no fundo */
+.left-side::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50px;
+    top: -50px;
+    left: -50px;
+    transform: rotate(-15deg);
+}
+
+.visual-content {
+    max-width: 550px;
+    z-index: 10;
+}
+
+.brand-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: var(--accent);
+    margin-bottom: 60px;
+}
+
+.brand-header .dot {
+    width: 12px;
+    height: 12px;
+    background-color: var(--accent);
+    border-radius: 3px;
+}
+
+.svg-container {
+    margin-bottom: 50px;
+    display: flex;
+    justify-content: center;
+}
+
+.main-illustration {
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    /* Aplica um filtro para modernizar o SVG caso ele seja muito colorido */
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.05));
+}
+
+.text-group h1 {
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--accent);
+    margin-bottom: 15px;
+    letter-spacing: -1px;
+}
+
+.text-group p {
+    font-size: 18px;
+    color: var(--text-sub);
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+/* =========================================
+   LADO DIREITO (Formulário) 
+   ========================================= */
+.right-side {
+    flex: 1;
+    background-color: var(--login-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 400px;
+}
+
+.mobile-header {
+    display: none; /* Escondido no desktop */
+}
+
+.login-box h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: var(--text-sub);
+    font-size: 16px;
+    margin-bottom: 40px;
+}
+
+/* --- Estilo dos inputs --- */
+.input-group {
+    margin-bottom: 24px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-main);
+    margin-bottom: 8px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 16px;
+    font-size: 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    background-color: #fcfcfc;
+    transition: var(--transition-fast);
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #A4D8E2; /* Variação mais escura da sua cor */
+    background-color: #fff;
+    box-shadow: 0 0 0 4px var(--focus-shadow);
+}
+
+.input-group input::placeholder {
+    color: #bbb;
+}
+
+/* --- Ações e Links --- */
+.action-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-sub);
+    cursor: pointer;
+}
+
+/* Estilo customizado simples para checkbox */
+.remember-me input[type="checkbox"] {
+    accent-color: var(--accent);
+    width: 16px;
+    height: 16px;
+}
+
+.forgot-link {
+    color: var(--text-sub);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.forgot-link:hover {
+    color: var(--text-main);
+    text-decoration: underline;
+}
+
+/* --- Botões --- */
+.btn-primary {
+    width: 100%;
+    padding: 16px;
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    margin-bottom: 15px;
+}
+
+.btn-primary:hover {
+    background-color: #000;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.btn-secondary {
+    width: 100%;
+    padding: 16px;
+    background-color: #fff;
+    color: var(--text-main);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.btn-secondary:hover {
+    background-color: #f9f9f9;
+    border-color: #ccc;
+}
+
+.provider-icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* --- Footer --- */
+.login-footer {
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-sub);
+}
+
+.login-footer a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   RESPONSIVIDADE (Mobile)
+   ========================================= */
+@media (max-width: 1024px) {
+    .text-group h1 { font-size: 32px; }
+    .left-side { padding: 40px; }
+}
+
+@media (max-width: 768px) {
+    .main-wrapper {
+        flex-direction: column;
+    }
+
+    .left-side {
+        flex: none;
+        height: 40vh; /* Ocupa 40% da altura no mobile */
+        padding: 30px;
+    }
+
+    .brand-header {
+        display: none; /* Usa o header mobile do lado direito */
+    }
+
+    .main-illustration {
+        max-width: 200px;
+    }
+
+    .text-group h1 {
+        font-size: 24px;
+        text-align: center;
+    }
+
+    .text-group p {
+        font-size: 14px;
+        text-align: center;
+        display: none; /* Esconde parágrafo no mobile para poupar espaço */
+    }
+
+    .right-side {
+        flex: 1;
+        padding: 30px;
+        align-items: flex-start; /* Alinha no topo no mobile */
+        background-color: var(--login-bg);
+        border-radius: 30px 30px 0 0; /* Efeito de card subindo */
+        margin-top: -30px; /* Sobrepõe levemente o lado esquerdo */
+        z-index: 20;
+    }
+
+    .mobile-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        font-size: 12px;
+        color: var(--accent);
+        margin-bottom: 20px;
+        justify-content: center;
+    }
+    
+    .mobile-header .dot {
+        width: 10px;
+        height: 10px;
+        background-color: var(--accent);
+        border-radius: 3px;
+    }
+
+    .login-box h2 { font-size: 26px; text-align: center; }
+    .subtitle { text-align: center; font-size: 14px; margin-bottom: 25px;}
+    
+    .input-group input {
+        padding: 14px;
+    }
+}

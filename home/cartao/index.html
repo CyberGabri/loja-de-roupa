@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Diamond Fashion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-[#dceef2] min-h-screen py-10 px-4">
+
+    <div class="max-w-5xl mx-auto bg-white/70 backdrop-blur-lg rounded-[40px] shadow-2xl overflow-hidden border border-white">
+        <form id="checkoutForm" class="flex flex-col md:flex-row">
+            
+            <div class="p-8 md:w-1/2 border-b md:border-b-0 md:border-r border-gray-200">
+                <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+                    <i class="fa-solid fa-truck text-[#3e8ca3]"></i> Dados de Entrega
+                </h2>
+                
+                <div class="grid grid-cols-1 gap-4">
+                    <div>
+                        <label class="label-title">CEP</label>
+                        <input type="text" id="cep" placeholder="00000-000" maxlength="9" class="input-field" required>
+                    </div>
+                    <div>
+                        <label class="label-title">Rua / Logradouro</label>
+                        <input type="text" id="rua" placeholder="Ex: Av. Brasil" class="input-field" required>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-1/3">
+                            <label class="label-title">Número</label>
+                            <input type="text" placeholder="123" class="input-field" required>
+                        </div>
+                        <div class="w-2/3">
+                            <label class="label-title">Bairro</label>
+                            <input type="text" id="bairro" placeholder="Centro" class="input-field" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="label-title">Cidade / Estado</label>
+                        <input type="text" id="cidade" placeholder="São Paulo - SP" class="input-field" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-8 md:w-1/2 bg-gray-50/50">
+                <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+                    <i class="fa-solid fa-credit-card text-[#3e8ca3]"></i> Pagamento
+                </h2>
+
+                <div class="card-container mb-8">
+                    <div id="cardInner" class="card-inner shadow-xl">
+                        <div class="card-front bg-gradient-to-br from-gray-900 to-[#3e8ca3] p-6 text-white">
+                            <div class="flex justify-between items-start">
+                                <i class="fa-solid fa-microchip text-3xl text-yellow-500"></i>
+                                <div id="cardBrand" class="brand-text">DIAMOND</div>
+                            </div>
+                            <div id="displayNum" class="text-xl tracking-widest py-4">**** **** **** ****</div>
+                            <div class="flex justify-between items-end">
+                                <div>
+                                    <p class="card-label">Titular</p>
+                                    <p id="displayName" class="card-info truncate w-32 uppercase">NOME NO CARTÃO</p>
+                                </div>
+                                <div>
+                                    <p class="card-label">Validade</p>
+                                    <p id="displayExpiry" class="card-info">MM/AA</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-back bg-gradient-to-br from-gray-700 to-gray-900 py-6">
+                            <div class="black-stripe"></div>
+                            <div class="px-6 mt-6 text-right">
+                                <p class="card-label mb-1">CVC</p>
+                                <div id="displayCvc" class="cvc-display">***</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <input type="text" id="cardNum" maxlength="19" placeholder="Número do Cartão" class="input-field" required>
+                    <input type="text" id="cardName" placeholder="Nome Impresso no Cartão" class="input-field" required>
+                    <div class="flex gap-4">
+                        <input type="text" id="cardExpiry" maxlength="5" placeholder="MM/AA" class="input-field w-1/2" required>
+                        <input type="text" id="cardCvc" maxlength="3" placeholder="CVC" class="input-field w-1/2" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="finish-btn">
+                    Finalizar Compra
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div id="successModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="check-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800">Compra Aprovada!</h2>
+            <p class="text-gray-500 mt-2">Obrigado por comprar na Diamond Fashion. Seu pedido já está sendo preparado.</p>
+            <button onclick="location.reload()" class="modal-btn">
+                Voltar ao Início
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

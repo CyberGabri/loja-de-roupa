@@ -1,0 +1,98 @@
+:root {
+    --primary-bg: #DCEEF2; 
+    --login-bg: #ffffff;
+    --text-main: #0f172a;
+    --text-sub: #64748b;
+    --accent: #0f172a; 
+    --border-color: #e2e8f0;
+    --transition-smooth: 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background-color: var(--primary-bg); height: 100vh; overflow: hidden; }
+
+.main-wrapper { display: flex; width: 100vw; height: 100vh; }
+
+/* --- Lado Esquerdo (Visual) --- */
+.left-side {
+    flex: 1.2;
+    background-color: var(--primary-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px;
+    position: relative;
+}
+
+.visual-content { max-width: 500px; z-index: 10; }
+
+.brand-header {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: 13px; letter-spacing: 2px;
+    color: var(--accent); margin-bottom: 50px;
+}
+
+.brand-header .dot { width: 10px; height: 10px; background: var(--accent); border-radius: 2px; }
+
+/* Animações de Marketing */
+.float-anim { animation: float 5s ease-in-out infinite; }
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.reveal-text {
+    font-size: 44px; font-weight: 800; line-height: 1.1;
+    color: var(--accent); letter-spacing: -2px;
+    animation: reveal 0.8s var(--transition-smooth);
+}
+
+.reveal-sub {
+    font-size: 18px; color: var(--text-sub); margin-top: 20px;
+    animation: reveal 0.8s var(--transition-smooth) 0.2s backwards;
+}
+
+@keyframes reveal {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Lado Direito (Login) --- */
+.right-side {
+    flex: 1; background: var(--login-bg);
+    display: flex; justify-content: center; align-items: center; padding: 60px;
+}
+
+.login-box { width: 100%; max-width: 380px; }
+
+.btn-google-modern {
+    width: 100%; padding: 18px;
+    background: #fff; border: 1px solid var(--border-color);
+    border-radius: 14px; font-weight: 600; color: var(--text-main);
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    cursor: pointer; transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.btn-google-modern:hover {
+    transform: translateY(-2px);
+    border-color: #cbd5e1;
+    box-shadow: 0 10px 15px rgba(0,0,0,0.08);
+}
+
+.provider-icon { width: 22px; height: 22px; }
+
+.login-footer {
+    margin-top: 40px; border-top: 1px solid #f1f5f9; padding-top: 20px;
+    text-align: center; font-size: 13px; color: var(--text-sub);
+}
+
+.login-footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .main-wrapper { flex-direction: column; }
+    .left-side { height: 35vh; flex: none; padding: 20px; }
+    .text-group { display: none; }
+    .right-side { border-radius: 30px 30px 0 0; margin-top: -30px; }
+}
